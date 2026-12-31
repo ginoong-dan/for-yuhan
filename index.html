@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f2">
+  <meta name="description" content="A little letter made just for Yuhan.">
+  <title>A little note for Yuhan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #503b45;
+      --muted: #9c7d83;
+      --rose: #d98691;
+      --rose-deep: #bd6679;
+      --paper: #fffdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: 32px 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 20%, #ffe9e8 0, transparent 34%),
+        radial-gradient(ellipse at 83% 78%, #f9e8db 0, transparent 35%),
+        #fff8f2;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .scene {
+      width: min(100%, 620px);
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rose-deep);
+      font: 600 0.72rem/1.4 system-ui, sans-serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      margin: 14px 0 32px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(88vw, 420px);
+      height: 282px;
+      perspective: 1000px;
+      filter: drop-shadow(0 22px 24px rgb(111 66 76 / 13%));
+    }
+
+    .envelope {
+      position: absolute;
+      inset: 45px 0 0;
+      border-radius: 5px 5px 14px 14px;
+      background: #eaa5a5;
+      isolation: isolate;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      border-radius: inherit;
+    }
+
+    .envelope::before {
+      z-index: 3;
+      background: linear-gradient(145deg, #f3b7b2, #df9298);
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope::after {
+      z-index: 4;
+      background: linear-gradient(35deg, #d9828e, #ebaaa5);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 5;
+      height: 59%;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(160deg, #f1b3ad, #dc8994);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 700ms cubic-bezier(.2, .75, .25, 1), z-index 0s 350ms;
+      backface-visibility: hidden;
+    }
+
+    .letter {
+      position: absolute;
+      z-index: 2;
+      left: 5%;
+      top: 10px;
+      width: 90%;
+      min-height: 255px;
+      padding: 28px clamp(20px, 6vw, 38px);
+      border: 1px solid #f0e5d7;
+      border-radius: 4px;
+      background:
+        repeating-linear-gradient(transparent 0 30px, rgb(209 190 170 / 22%) 30px 31px),
+        var(--paper);
+      box-shadow: 0 4px 14px rgb(97 63 67 / 9%);
+      text-align: left;
+      transition: transform 800ms 250ms cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .letter h2 {
+      margin: 0 0 12px;
+      color: var(--rose-deep);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    .letter p {
+      margin: 0 0 10px;
+      font-size: clamp(.91rem, 3.2vw, 1rem);
+      line-height: 1.75;
+    }
+
+    .letter .signoff {
+      margin-top: 12px;
+      color: var(--rose-deep);
+      font-style: italic;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 6;
+      top: 132px;
+      left: 50%;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 54%);
+      border-radius: 50%;
+      color: #fff8f2;
+      background: #c96e7f;
+      font-size: 1.25rem;
+      transform: translateX(-50%);
+      transition: opacity 250ms, transform 350ms;
+    }
+
+    .scene.is-open .flap {
+      z-index: 1;
+      transform: rotateX(180deg);
+    }
+
+    .scene.is-open .letter {
+      z-index: 2;
+      transform: translateY(-142px);
+      transition-delay: 450ms;
+    }
+
+    .scene.is-open .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(.65);
+      pointer-events: none;
+    }
+
+    .open-button {
+      min-width: 174px;
+      margin-top: 36px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--rose-deep);
+      box-shadow: 0 7px 16px rgb(189 102 121 / 22%);
+      cursor: pointer;
+      font: 600 .92rem/1.2 system-ui, sans-serif;
+      transition: transform 180ms, background 180ms, box-shadow 180ms;
+    }
+
+    .open-button:hover {
+      background: #a95268;
+      box-shadow: 0 9px 20px rgb(169 82 104 / 27%);
+      transform: translateY(-2px);
+    }
+
+    .open-button:focus-visible {
+      outline: 3px solid #503b45;
+      outline-offset: 4px;
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      color: #a88e91;
+      font: .78rem/1.5 system-ui, sans-serif;
+    }
+
+    @media (max-width: 480px) {
+      .scene { min-height: 560px; }
+      .envelope-wrap { height: 262px; }
+      .envelope { top: 42px; }
+      .letter { min-height: 240px; padding-top: 24px; }
+      .scene.is-open .letter { transform: translateY(-130px); }
+      .seal { top: 123px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <p class="eyebrow">A little something for you</p>
+    <h1>Dear Yuhan</h1>
+    <p class="intro">There’s a little note tucked inside.</p>
+
+    <div class="envelope-wrap" aria-label="A pink envelope with a letter inside">
+      <article class="letter" id="letter" aria-hidden="true">
+        <h2>Dear Yuhan,</h2>
+        <p>Just a little reminder that you make ordinary days feel a little brighter. I hope this note brings a smile to your face, because you deserve all the kindness, laughter, and lovely things life has to offer.</p>
+        <p>Keep being wonderfully you.</p>
+        <p class="signoff">With love, always ♥</p>
+      </article>
+      <div class="envelope" aria-hidden="true">
+        <div class="flap"></div>
+      </div>
+      <div class="seal" aria-hidden="true">♥</div>
+    </div>
+
+    <button class="open-button" id="toggle-letter" type="button" aria-expanded="false" aria-controls="letter">Open your letter</button>
+    <p class="hint" id="hint">A tiny surprise, just for you ♡</p>
+  </main>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const button = document.getElementById('toggle-letter');
+    const letter = document.getElementById('letter');
+    const hint = document.getElementById('hint');
+
+    button.addEventListener('click', () => {
+      const isOpen = scene.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      letter.setAttribute('aria-hidden', String(!isOpen));
+      button.textContent = isOpen ? 'Close your letter' : 'Open your letter';
+      hint.textContent = isOpen ? 'A little love, folded just for you ♥' : 'A tiny surprise, just for you ♡';
+    });
+  </script>
+</body>
+</html>
